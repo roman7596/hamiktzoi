@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>המקצועי</title>
+<meta name="claude:search" content="דף בית לדוגמה לשירות שמקבל תמונה של תקלה בבית ומחזיר שלוש הצעות מבעלי מקצוע. בוחרים תחום ועיר ושולחים פנייה ב-WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;800&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#14213d;--mute:#52607a;--blue:#1d4ed8;--band:#1e3a8a;--go:#ffc53d;--line:#d8e0ee;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1526;--card:#18223a;--ink:#eef2fb;--mute:#a9b5cf;--blue:#8fb0ff;--band:#172a63;--line:#2c3a5c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1526;--card:#18223a;--ink:#eef2fb;--mute:#a9b5cf;--blue:#8fb0ff;--band:#172a63;--line:#2c3a5c;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Assistant,Arial,sans-serif}
+h1,h2,.logo{font-family:"Secular One",Arial,sans-serif;font-weight:400;line-height:1.2}
+.w{max-width:860px;margin:auto;padding:0 18px}
+.top{background:var(--band);color:#fff;padding:18px 0 44px}
+.logo{font-size:1.35rem}h1{font-size:clamp(1.9rem,6vw,3rem);margin:34px 0 8px}
+form{display:flex;flex-wrap:wrap;gap:10px;background:var(--card);color:var(--ink);padding:14px;border-radius:12px;margin-top:22px}
+label{flex:1 1 200px;font-weight:600}
+select,input{display:block;width:100%;margin-top:4px;padding:12px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+button{flex:1 1 100%;padding:15px;font:800 1.15rem Assistant,Arial,sans-serif;background:var(--go);color:#14213d;border:0;border-radius:8px;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#msg{flex-basis:100%;margin:0;color:var(--mute)}
+h2{font-size:1.5rem;margin:40px 0 14px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.cats button{background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:1rem}
+ol{padding-inline-start:22px}li{margin-bottom:8px}
+.pro{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.pro b{color:var(--blue)}
+.sos{border-inline-start:5px solid #dc2626;padding:8px 14px;margin:36px 0}
+</style>
+</head>
+<body>
+<div class="top"><div class="w">
+<div class="logo" style="font-size:2.4rem">המקצועי 💪</div>
+<h1>בוחרים לך את אנשי המקצוע הטובים ביותר באזור</h1>
+<p style="font-size:1.35rem;font-weight:600">מצלמים, שולחים, ומקבלים עד 3 הצעות</p>
+<form id="f">
+<label>מה צריך?<select id="cat"><option>הובלות</option><option>חשמלאי</option><option>הנדימן</option><option>נגרות</option></select></label>
+<label>באיזו עיר?<input id="city" required placeholder="למשל: אשקלון"></label>
+<button>שליחת פנייה ב-WhatsApp</button>
+<p id="msg" role="status">את התמונה מצרפים בשיחה שתיפתח.</p>
+</form>
+</div></div>
+<main class="w">
+<h2>בחרו תחום</h2>
+<div class="cats" id="cats"></div>
+<h2>איך זה עובד</h2>
+<ol><li>מצלמים את מה שצריך ושולחים.</li><li>מקבלים עד 3 הצעות עם טווח מחיר ומועד הגעה.</li><li>בוחרים הצעה, או לא.</li><li>משלמים מקדמה, שהיא חלק מהמחיר, ואז מקבלים את פרטי בעל המקצוע. היא מוחזרת אם הוא לא מגיע.</li></ol>
+<h2>כך תיראה הצעה</h2>
+<div class="pro"><b>דוגמה להמחשה בלבד</b><p>דלת ארון שבורה. כנראה צריך להחליף ציר.<br>הערכה: 150–300 ₪. הגעה: היום, 16:00–18:00.</p></div>
+<p class="sos">ריח גז או שריפה? צאו מהבית והתקשרו לשירותי החירום. אל תחכו להצעה.</p>
+<h2>בעלי מקצוע?</h2>
+<form id="join"><button>אני בעל מקצוע ורוצה להצטרף</button></form>
+</main>
+<script>
+const PHONE="972525228578"; // המספר שלך בפורמט 9725XXXXXXXX
+const cat=document.getElementById("cat"),city=document.getElementById("city"),msg=document.getElementById("msg");
+for(const o of cat.options){const b=document.createElement("button");b.type="button";b.textContent=o.text;b.onclick=()=>{cat.value=o.value;city.focus()};document.getElementById("cats").append(b)}
+document.getElementById("f").onsubmit=e=>{e.preventDefault();
+if(!PHONE){msg.textContent="זה דף לדוגמה: עדיין לא הוגדר מספר WhatsApp.";return}
+window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent("צריך: "+cat.value+", עיר: "+city.value),"_blank","noopener")};
+document.getElementById("join").onsubmit=e=>{e.preventDefault();window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent("היי, אני בעל מקצוע ורוצה להצטרף. התחום שלי: "),"_blank","noopener")};
+</script>
+</body>
+</html>
